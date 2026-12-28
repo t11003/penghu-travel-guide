@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="澎湖三天兩夜旅行提案：海風行程、島上交通、在地小吃與出發準備，一頁收藏。">
+  <title>澎湖慢慢行｜三天兩夜海島手帖</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173c48;
+      --muted: #62787b;
+      --sea: #177d85;
+      --sea-dark: #115c68;
+      --foam: #e2efeb;
+      --sand: #f6f2e9;
+      --coral: #e98165;
+      --sun: #f0c873;
+      --paper: #fffdf8;
+      --line: #e8e3d8;
+      --shadow: 0 18px 50px rgba(27, 68, 73, .09);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--sand); line-height: 1.75; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 20; padding: 10px 14px; color: white; background: var(--sea-dark); border-radius: 10px; }
+    .skip-link:focus { top: 12px; }
+
+    .site-header { position: absolute; inset: 0 0 auto; z-index: 5; color: white; }
+    .nav-wrap { width: min(1120px, calc(100% - 48px)); margin: auto; min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.62); border-radius: 50%; font-size: 19px; }
+    .nav-links { display: flex; gap: 27px; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,.92); text-decoration: none; font-size: .9rem; }
+    .nav-links a:hover { color: var(--sun); }
+
+    .hero { position: relative; min-height: 670px; display: grid; place-items: center; overflow: hidden; color: white; background: linear-gradient(180deg, rgba(14,70,83,.39), rgba(15,76,88,.13) 48%, rgba(12,65,77,.44)), linear-gradient(145deg, #72b8bd 0%, #4f9eaa 43%, #237d91 100%); }
+    .hero::before, .hero::after { content: ""; position: absolute; width: 120%; left: -10%; border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
+    .hero::before { height: 210px; bottom: -132px; background: #d3e2d6; transform: rotate(-4deg); }
+    .hero::after { height: 185px; bottom: -139px; background: var(--sand); transform: rotate(3deg); }
+    .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-content { position: relative; z-index: 2; width: min(900px, calc(100% - 40px)); padding: 98px 0 130px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 18px; font-size: .82rem; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 25px; height: 1px; background: currentColor; opacity: .7; }
+    h1 { margin: 0; font-size: clamp(3.2rem, 8vw, 6.7rem); line-height: 1.12; letter-spacing: .08em; text-shadow: 0 4px 24px rgba(17,70,78,.2); }
+    .hero-subtitle { margin: 16px 0 30px; font-size: clamp(1.05rem, 2.2vw, 1.35rem); letter-spacing: .12em; }
+    .hero-note { display: inline-flex; gap: 9px; align-items: center; padding: 10px 17px; border: 1px solid rgba(255,255,255,.56); border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(8px); font-size: .9rem; }
+    .sun { position: absolute; top: 17%; right: 17%; width: 87px; aspect-ratio: 1; border-radius: 50%; background: #f6d48f; box-shadow: 0 0 0 15px rgba(246,212,143,.12), 0 0 75px rgba(255,224,157,.4); }
+    .island { position: absolute; bottom: 17%; left: 0; width: 100%; height: 34%; }
+    .wave { position: absolute; bottom: 0; left: -5%; width: 110%; height: 26%; opacity: .52; }
+    .hero-stamp { position: absolute; z-index: 3; right: max(7%, calc((100% - 1120px) / 2)); bottom: 11%; width: 78px; height: 78px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.74); border-radius: 50%; color: white; text-align: center; font-size: .68rem; line-height: 1.4; letter-spacing: .08em; transform: rotate(10deg); }
+
+    main { width: min(1000px, calc(100% - 48px)); margin: auto; }
+    .intro { position: relative; z-index: 2; margin: -35px auto 0; padding: 29px clamp(22px, 5vw, 48px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; background: var(--paper); border: 1px solid rgba(255,255,255,.7); border-radius: 20px; box-shadow: var(--shadow); }
+    .intro p { margin: 0; color: #4c686b; }
+    .intro .highlight { color: var(--sea-dark); font-weight: 800; }
+    .intro-icon { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--foam); color: var(--sea); font-size: 1.8rem; }
+    .section { padding: 100px 0 0; scroll-margin-top: 24px; }
+    .section-heading { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: end; gap: 18px; }
+    .section-kicker { margin: 0 0 5px; color: var(--coral); font-size: .76rem; font-weight: 800; letter-spacing: .2em; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.55rem); line-height: 1.3; letter-spacing: .04em; }
+    .section-aside { max-width: 290px; margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .day-card { margin-bottom: 18px; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 8px 26px rgba(27,68,73,.045); }
+    .day-top { display: grid; grid-template-columns: 95px 1fr auto; align-items: center; gap: 18px; padding: 22px 27px; background: linear-gradient(105deg, #eaf3ed, #f8f6ed); }
+    .day-number { color: var(--sea); font-size: .78rem; font-weight: 900; letter-spacing: .15em; }
+    .day-number strong { display: block; font-size: 2.5rem; line-height: 1; letter-spacing: -.05em; }
+    .day-title { margin: 0; font-size: 1.25rem; }
+    .day-desc { margin: 3px 0 0; color: var(--muted); font-size: .86rem; }
+    .day-weather { padding: 7px 12px; color: #59777a; background: rgba(255,255,255,.75); border-radius: 999px; font-size: .78rem; white-space: nowrap; }
+    .schedule { padding: 6px 28px 20px 34px; }
+    .stop { position: relative; display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 17px 0; }
+    .stop:not(:last-child)::after { content: ""; position: absolute; top: 48px; bottom: -13px; left: 82px; width: 1px; background: #d8e6e1; }
+    .stop-time { padding-top: 2px; color: var(--sea); font-size: .82rem; font-weight: 800; }
+    .stop-body { position: relative; }
+    .stop-body::before { content: ""; position: absolute; top: 8px; left: -22px; z-index: 1; width: 9px; height: 9px; border: 3px solid #dcece7; border-radius: 50%; background: var(--sea); }
+    .stop h3 { margin: 0; font-size: 1.02rem; }
+    .stop p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+    .map-link { display: inline-flex; margin-top: 8px; color: var(--sea-dark); font-size: .8rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .day-tip { margin: 0 28px 23px; padding: 12px 15px; color: #6a5a36; background: #fbf3dc; border-radius: 12px; font-size: .85rem; }
+
+    .essentials { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .info-card { padding: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+    .info-card h3 { margin: 0 0 12px; display: flex; align-items: center; gap: 9px; font-size: 1.08rem; }
+    .info-card h3 span { font-size: 1.25rem; }
+    .info-card p, .info-card li { color: var(--muted); font-size: .9rem; }
+    .info-card p { margin: 0; }
+    .info-card ul { margin: 0; padding-left: 1.2em; }
+    .info-card li + li { margin-top: 6px; }
+    .food-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .food-chips span { padding: 6px 10px; color: #80523e; background: #f8ebe2; border-radius: 999px; font-size: .8rem; }
+
+    .checklist-wrap { padding: clamp(22px, 5vw, 38px); display: grid; grid-template-columns: 1fr 190px; align-items: center; gap: 24px; background: #e7f0eb; border-radius: 22px; }
+    .checklist-wrap h3 { margin: 0 0 5px; font-size: 1.35rem; }
+    .checklist-wrap > div > p { margin: 0 0 17px; color: var(--muted); font-size: .9rem; }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 20px; }
+    .check-item { display: flex; align-items: flex-start; gap: 9px; color: #37565a; font-size: .88rem; cursor: pointer; }
+    .check-item input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--sea); flex: 0 0 auto; }
+    .progress-box { padding: 20px 16px; text-align: center; background: rgba(255,255,255,.7); border-radius: 17px; }
+    .progress-ring { width: 104px; height: 104px; margin: 0 auto 10px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--sea) var(--progress, 0%), #d8e5de 0); }
+    .progress-inner { width: 82px; height: 82px; display: grid; place-content: center; border-radius: 50%; background: #f5f8f3; font-weight: 900; line-height: 1.2; }
+    .progress-inner span { font-size: 1.35rem; }
+    .progress-inner small { color: var(--muted); font-size: .68rem; }
+    .progress-caption { margin: 0; color: var(--muted); font-size: .8rem; }
+
+    .closing { margin: 90px 0 50px; padding: 38px 28px; color: white; text-align: center; background: linear-gradient(130deg, #155d68, #22858b); border-radius: 22px; }
+    .closing .closing-icon { font-size: 1.8rem; }
+    .closing h2 { margin-top: 5px; font-size: clamp(1.55rem, 4vw, 2rem); }
+    .closing p { max-width: 570px; margin: 10px auto 0; color: rgba(255,255,255,.82); font-size: .92rem; }
+    footer { padding: 0 20px 32px; color: #718184; text-align: center; font-size: .78rem; }
+    .mobile-nav { display: none; }
+
+    @media (max-width: 700px) {
+      .nav-wrap { width: calc(100% - 34px); min-height: 64px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .78rem; }
+      .nav-links a:first-child { display: none; }
+      .hero { min-height: 590px; }
+      .hero-content { padding: 90px 0 125px; }
+      .sun { top: 17%; right: 11%; width: 62px; }
+      .hero-stamp { right: 8%; bottom: 9%; width: 66px; height: 66px; font-size: .59rem; }
+      main { width: calc(100% - 34px); }
+      .intro { grid-template-columns: 1fr; margin-top: -28px; padding: 23px; }
+      .intro-icon { display: none; }
+      .section { padding-top: 72px; }
+      .section-heading { display: block; }
+      .section-aside { margin-top: 10px; }
+      .day-top { grid-template-columns: 65px 1fr; gap: 12px; padding: 18px; }
+      .day-number strong { font-size: 2.1rem; }
+      .day-title { font-size: 1.08rem; }
+      .day-desc { font-size: .8rem; }
+      .day-weather { grid-column: 2; justify-self: start; margin-top: -4px; }
+      .schedule { padding: 3px 17px 13px 20px; }
+      .stop { grid-template-columns: 57px 1fr; gap: 12px; padding: 15px 0; }
+      .stop:not(:last-child)::after { left: 63px; }
+      .stop-body::before { left: -17px; }
+      .stop h3 { font-size: .97rem; }
+      .stop p { font-size: .84rem; }
+      .day-tip { margin: 0 16px 17px; }
+      .essentials { grid-template-columns: 1fr; }
+      .info-card { padding: 21px; }
+      .checklist-wrap { grid-template-columns: 1fr; gap: 18px; }
+      .progress-box { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px; }
+      .progress-ring { width: 74px; height: 74px; margin: 0; }
+      .progress-inner { width: 58px; height: 58px; }
+      .progress-inner span { font-size: 1.05rem; }
+      .checklist { grid-template-columns: 1fr; }
+      .closing { margin: 70px 0 35px; padding: 30px 21px; }
+      .mobile-nav { position: fixed; z-index: 10; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; display: flex; justify-content: space-around; padding: 8px 5px; background: rgba(255,253,248,.94); border: 1px solid rgba(23,60,72,.09); border-radius: 16px; box-shadow: 0 8px 30px rgba(23,60,72,.16); backdrop-filter: blur(12px); }
+      .mobile-nav a { min-width: 60px; padding: 5px 8px; color: var(--sea-dark); text-align: center; text-decoration: none; font-size: .7rem; font-weight: 800; }
+      .mobile-nav a span { display: block; font-size: 1.05rem; line-height: 1.2; }
+      footer { padding-bottom: 100px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="主要導覽">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">浪</span><span>澎湖慢慢行</span></a>
+      <div class="nav-links">
+        <a href="#itinerary">三日行程</a>
+        <a href="#essentials">島上筆記</a>
+        <a href="#prepare">出發準備</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top" aria-labelledby="page-title">
+    <svg class="hero-art" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 448 Q115 405 225 444 T455 432 T680 448 T920 426 T1160 442 T1440 420 V760 H0Z" fill="#78b9b5" opacity=".55"/>
+      <path d="M0 510 Q150 469 300 502 T600 492 T900 510 T1200 480 T1440 500 V760 H0Z" fill="#4c9ba1" opacity=".52"/>
+      <path d="M0 584 Q170 545 340 575 T680 564 T1020 580 T1360 550 T1600 568 V760 H0Z" fill="#287f8c" opacity=".42"/>
+      <g class="island" fill="#e2d6b7" opacity=".95">
+        <path d="M0 158 Q90 126 165 151 Q211 111 287 137 Q347 115 412 148 L480 175 480 280 0 280Z"/>
+        <path d="M820 178 Q912 137 1012 162 Q1070 119 1151 146 Q1248 112 1332 157 L1440 140 1440 280 820 280Z"/>
+        <path d="M490 208 Q536 180 573 203 T650 206 L676 224 480 236Z" opacity=".8"/>
+      </g>
+      <g fill="#f8f4e9" opacity=".8">
+        <path d="M195 335h38v54h-38zM183 327l31-22 31 22zM226 347h13v42h-13z"/>
+        <path d="M1090 333h33v48h-33zM1080 326l27-19 27 19z"/>
+      </g>
+      <g fill="none" stroke="#f7edcc" stroke-width="3" opacity=".7">
+        <path d="M72 554q22-18 44 0t44 0"/><path d="M1140 540q22-18 44 0t44 0"/><path d="M816 605q22-18 44 0t44 0"/>
+      </g>
+    </svg>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow">PENGHU · ISLAND JOURNAL</p>
+      <h1 id="page-title">澎湖，慢慢行</h1>
+      <p class="hero-subtitle">三天兩夜・海風小旅行</p>
+      <span class="hero-note"><span aria-hidden="true">✦</span> 把步調交給海，把日子留給自己</span>
+    </div>
+    <div class="hero-stamp" aria-hidden="true">島嶼<br>日常<br>23°34′N</div>
+  </section>
+
+  <main id="main">
+    <aside class="intro" aria-label="旅程摘要">
+      <p><span class="highlight">三天兩夜，剛好收藏一座島的日常。</span><br>從馬公老街的慢步調，到西嶼的玄武岩與海岸線；留一點空白，讓海風帶你遇見意外的風景。</p>
+      <div class="intro-icon" aria-hidden="true">☼</div>
+    </aside>
+
+    <section class="section" id="itinerary">
+      <div class="section-heading">
+        <div><p class="section-kicker">THE ISLAND DAYS</p><h2>三天兩夜行程提案</h2></div>
+        <p class="section-aside">以馬公為起點，依天氣與航班彈性調整。景點順序可依住宿位置互換。</p>
+      </div>
+
+      <article class="day-card">
+        <header class="day-top">
+          <div class="day-number">DAY<strong>01</strong></div>
+          <div><h3 class="day-title">抵達馬公・走進島城日常</h3><p class="day-desc">老街、廟埕與海邊夕陽</p></div>
+          <span class="day-weather">☀ 慢步調暖身</span>
+        </header>
+        <div class="schedule">
+          <div class="stop"><time class="stop-time">中午</time><div class="stop-body"><h3>抵達馬公，先安頓行李</h3><p>從機場或港口前往住宿；租車前先確認駕照、保險與取還車時間。</p></div></div>
+          <div class="stop"><time class="stop-time">午後</time><div class="stop-body"><h3>中央老街・天后宮・四眼井</h3><p>穿梭巷弄看看咾咕石牆、老屋與廟埕，巷子窄，放慢腳步更好逛。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=澎湖中央老街" target="_blank" rel="noopener">地圖搜尋 ↗</a></div></div>
+          <div class="stop"><time class="stop-time">傍晚</time><div class="stop-body"><h3>觀音亭看海，等一場夕陽</h3><p>沿著海堤散步，天色轉橘時，彩虹橋和港灣景色很適合收進相簿。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=澎湖觀音亭" target="_blank" rel="noopener">地圖搜尋 ↗</a></div></div>
+          <div class="stop"><time class="stop-time">晚上</time><div class="stop-body"><h3>馬公市區晚餐・自由逛逛</h3><p>找一間喜歡的小店吃海鮮或小吃，第一晚不排太滿，留點體力給明天。</p></div></div>
+        </div>
+        <p class="day-tip">✦ 若班機或船班較晚，老街行程可挪到第三天早上。</p>
+      </article>
+
+      <article class="day-card">
+        <header class="day-top">
+          <div class="day-number">DAY<strong>02</strong></div>
+          <div><h3 class="day-title">沿著北環線・去看海的另一面</h3><p class="day-desc">跨海大橋、西嶼古厝與玄武岩</p></div>
+          <span class="day-weather">🌬 留意海風</span>
+        </header>
+        <div class="schedule">
+          <div class="stop"><time class="stop-time">上午</time><div class="stop-body"><h3>通梁古榕・跨海大橋</h3><p>從白沙出發，先到古榕樹下乘涼，再到跨海大橋附近看看海景。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=澎湖跨海大橋" target="_blank" rel="noopener">地圖搜尋 ↗</a></div></div>
+          <div class="stop"><time class="stop-time">中午</time><div class="stop-body"><h3>二崁聚落，吃一口古早味</h3><p>走進保存良好的傳統聚落，欣賞咾咕石厝與閩南式建築，巷弄請輕聲慢行。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=澎湖二崁聚落" target="_blank" rel="noopener">地圖搜尋 ↗</a></div></div>
+          <div class="stop"><time class="stop-time">午後</time><div class="stop-body"><h3>小門地質館・鯨魚洞</h3><p>看看海蝕地形與玄武岩海岸；礁岩濕滑，請穿防滑鞋並留在安全範圍。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=澎湖鯨魚洞" target="_blank" rel="noopener">地圖搜尋 ↗</a></div></div>
+          <div class="stop"><time class="stop-time">傍晚</time><div class="stop-body"><h3>大菓葉柱狀玄武岩・回馬公</h3><p>趁光線柔和欣賞柱狀節理，接著慢慢騎回市區；天色暗後請降低車速。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=澎湖大菓葉玄武岩" target="_blank" rel="noopener">地圖搜尋 ↗</a></div></div>
+        </div>
+        <p class="day-tip">✦ 北環線景點分散，騎乘請戴安全帽、補足飲水；遇強風或降雨就縮短路線。</p>
+      </article>
+
+      <article class="day-card">
+        <header class="day-top">
+          <div class="day-number">DAY<strong>03</strong></div>
+          <div><h3 class="day-title">南風輕輕吹・帶著海味回家</h3><p class="day-desc">看海、買伴手禮，從容返程</p></div>
+          <span class="day-weather">☁ 彈性收尾</span>
+        </header>
+        <div class="schedule">
+          <div class="stop"><time class="stop-time">上午</time><div class="stop-body"><h3>隘門沙灘或林投公園散步</h3><p>依返程時間挑一處海岸走走；不下水也能享受沙灘、樹蔭與海風。</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=澎湖林投公園" target="_blank" rel="noopener">地圖搜尋 ↗</a></div></div>
+          <div class="stop"><time class="stop-time">中午</time><div class="stop-body"><h3>回馬公吃午餐、補買伴手禮</h3><p>留意店家營業時間，伴手禮先確認保存方式；預留時間加油與還車。</p></div></div>
+          <div class="stop"><time class="stop-time">返程前</time><div class="stop-body"><h3>提早前往機場或港口</h3><p>依航空公司或船公司公告辦理報到，旺季或天候不穩時多預留交通時間。</p></div></div>
+        </div>
+        <p class="day-tip">✦ 若班機較早，可把林投公園改成馬公市區早餐，返程前以交通順暢為優先。</p>
+      </article>
+    </section>
+
+    <section class="section" id="essentials">
+      <div class="section-heading">
+        <div><p class="section-kicker">LOCAL NOTES</p><h2>島上生活小筆記</h2></div>
+        <p class="section-aside">先掌握交通與天氣，旅程就能多一點自在。</p>
+      </div>
+      <div class="essentials">
+        <article class="info-card"><h3><span aria-hidden="true">🛵</span>島上交通</h3><ul><li>機車最方便，取車前確認駕照、保險與安全帽。</li><li>公車班次與路線有限，出發前查詢最新時刻表。</li><li>跨海大橋、海岸路段風大，騎車請減速並留意側風。</li></ul></article>
+        <article class="info-card"><h3><span aria-hidden="true">🍜</span>澎湖味道</h3><p>海鮮依季節與店家供應為主，想吃的店先確認營業時間，也別錯過這些在地風味：</p><div class="food-chips"><span>小管麵線</span><span>仙人掌冰</span><span>炸粿</span><span>花生酥</span><span>風茹茶</span></div></article>
+        <article class="info-card"><h3><span aria-hidden="true">🌤</span>天氣與安全</h3><ul><li>日照強、遮蔽物少，防曬與補水要做好。</li><li>出發前查看氣象與船班／航班公告，海象不佳時不安排水上活動。</li><li>海岸礁岩容易濕滑，勿攀爬、勿越過警示線，也不要帶走自然物。</li></ul></article>
+        <article class="info-card"><h3><span aria-hidden="true">🧭</span>出發前確認</h3><ul><li>住宿、交通與熱門體驗提早預約，旺季尤其如此。</li><li>行程為建議路線，開放時間與交通資訊以現場及官方公告為準。</li><li>記得帶現金、行動電源、薄外套與可重複使用水瓶。</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section" id="prepare">
+      <div class="section-heading">
+        <div><p class="section-kicker">READY TO GO</p><h2>出發前，輕輕點名</h2></div>
+      </div>
+      <div class="checklist-wrap">
+        <div>
+          <h3>海島行李清單</h3>
+          <p>勾選項目會自動保存在這台裝置，下次打開也能接著整理。</p>
+          <div class="checklist" id="checklist">
+            <label class="check-item"><input type="checkbox" data-key="license"> 駕照與身分證件</label>
+            <label class="check-item"><input type="checkbox" data-key="sun"> 防曬乳、帽子、太陽眼鏡</label>
+            <label class="check-item"><input type="checkbox" data-key="water"> 水瓶與補水用品</label>
+            <label class="check-item"><input type="checkbox" data-key="shoes"> 好走、防滑的鞋子</label>
+            <label class="check-item"><input type="checkbox" data-key="power"> 行動電源與充電線</label>
+            <label class="check-item"><input type="checkbox" data-key="jacket"> 薄外套或輕便雨具</label>
+          </div>
+        </div>
+        <div class="progress-box" aria-live="polite">
+          <div class="progress-ring" id="progressRing"><div class="progress-inner"><span id="progressText">0/6</span><small>已完成</small></div></div>
+          <p class="progress-caption" id="progressCaption">慢慢準備，不漏掉重要小物</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="旅程祝福">
+      <div class="closing-icon" aria-hidden="true">〰</div>
+      <h2>願你在澎湖，遇見剛剛好的風。</h2>
+      <p>不趕路，也是一種旅行。把海的顏色、巷口的香氣，還有那些沒排進行程的小驚喜，一起帶回家。</p>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="快速導覽">
+    <a href="#itinerary"><span aria-hidden="true">🗺</span>行程</a>
+    <a href="#essentials"><span aria-hidden="true">🌊</span>島上筆記</a>
+    <a href="#prepare"><span aria-hidden="true">🎒</span>行李清單</a>
+  </nav>
+  <footer>澎湖慢慢行・三天兩夜海島手帖<br>實際交通、營業時間與天候資訊請以出發前公告為準。</footer>
+
+  <script>
+    (() => {
+      const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
+      const ring = document.getElementById('progressRing');
+      const text = document.getElementById('progressText');
+      const caption = document.getElementById('progressCaption');
+
+      function updateProgress() {
+        const done = boxes.filter((box) => box.checked).length;
+        text.textContent = `${done}/${boxes.length}`;
+        ring.style.setProperty('--progress', `${(done / boxes.length) * 100}%`);
+        caption.textContent = done === boxes.length
+          ? '準備完成，出發去看海！'
+          : done === 0 ? '慢慢準備，不漏掉重要小物' : `再收好 ${boxes.length - done} 項，就準備出發囉`;
+        boxes.forEach((box) => {
+          try { localStorage.setItem(`penghu-trip-${box.dataset.key}`, String(box.checked)); } catch (_) { /* 私密瀏覽模式可能無法使用儲存空間 */ }
+        });
+      }
+
+      boxes.forEach((box) => {
+        try { box.checked = localStorage.getItem(`penghu-trip-${box.dataset.key}`) === 'true'; } catch (_) { /* 無法讀取時仍可正常勾選 */ }
+        box.addEventListener('change', updateProgress);
+      });
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
